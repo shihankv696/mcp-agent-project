@@ -22,10 +22,17 @@ MAX_RESULTS: int = 50
 MAX_PATH_LENGTH: int = 260
 MAX_DIRECTORY_ENTRIES = 100
 
+BASE_DIR = Path(__file__).resolve().parent.parent
+
 # ── Excluded Extensions & Hidden files ────────────
 EXCLUDED_EXTENSIONS: list = [".pyc", ".log", ".tmp"]
 EXCLUDED_DIRECTORIES: list = ["__pycache__", ".git", "mcp-env", ".pytest_cache"]
 EXCLUDE_HIDDEN_FILES = True
+
+WRITE_ALLOWED_DIRECTORIES = [BASE_DIR / "docs", BASE_DIR / "data"]
+ALLOWED_WRITE_EXTENSIONS = {".txt", ".md", ".json", ".csv"}
+MAX_PATH_LENGTH = 255
+EXCLUDED_DIRECTORIES = ["__pycache__", ".git", "mcp-env", ".pytest_cache"]
 
 # ──  Search & Result Limits ────────────────────
 MAX_SEARCH_RESULT = 50
@@ -45,8 +52,7 @@ if MAX_FILE_SIZE <= 0:
     raise ValueError("MAX_FILE_SIZE must be positive")
 
 # ── Path Configuration ────────────────────────
-BASE_DIR = Path(__file__).resolve().parent
-PROJECT_ROOT = BASE_DIR.parent
+PROJECT_ROOT = BASE_DIR
 
 ALLOWED_DIRECTORIES: list[Path] = [
     PROJECT_ROOT / "docs",
